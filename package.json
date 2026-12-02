@@ -1,0 +1,40 @@
+{
+  "name": "fai-report-next",
+  "version": "2.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1 -p 3080",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1 -p 3080",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "db:push": "prisma db push"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.3",
+    "exceljs": "4.4.0",
+    "next": "15.5.29",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "22.20.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "prisma": "6.19.3",
+    "tailwindcss": "4.3.5",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "exceljs": {
+      "uuid": "11.1.1"
+    },
+    "@prisma/config": {
+      "deepmerge-ts": "8.0.2",
+      "effect": "3.22.5"
+    },
+    "postcss": "8.5.33"
+  }
+}

@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-family: "Microsoft JhengHei", "PingFang TC", system-ui, -apple-system, sans-serif;
+  }
+}

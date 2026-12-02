@@ -1,0 +1,114 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model SystemConfig {
+  id                          String   @id @default("default")
+  defaultTool                 String   @default("P")
+  autoPinGaugeForDia          Boolean  @default(false)
+  toolsJson                   String
+  generalTolerancePresetsJson String
+  updatedAt                   DateTime @updatedAt
+}
+
+model Part {
+  id               String       @id
+  partNo           String
+  partName         String
+  drawingNo        String
+  activeRevisionId String?
+  sortOrder        Int          @default(0)
+  revisions        Revision[]
+  partHistory      PartHistory?
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+}
+
+model Revision {
+  id                 String          @id
+  partId             String
+  part               Part            @relation(fields: [partId], references: [id], onDelete: Cascade)
+  revCode            String
+  ecnNo              String          @default("")
+  revDate            String          @default("")
+  designer           String          @default("")
+  revNote            String          @default("")
+  activeRevSymbol    String          @default("")
+  generalTolPresetId String          @default("gt_single_05")
+  drawingUrl         String          @default("")
+  drawingRotation    Int             @default(0)
+  batchesJson        String          @default("[]")
+  revCirclesJson     String          @default("[]")
+  ecSymbolsJson      String          @default("[]")
+  sortOrder          Int             @default(0)
+  items              DimensionItem[]
+  createdAt          DateTime        @default(now())
+  updatedAt          DateTime        @updatedAt
+}
+
+model DimensionItem {
+  id           String   @id
+  revisionId   String
+  revision     Revision @relation(fields: [revisionId], references: [id], onDelete: Cascade)
+  no           Int
+  x            Float    @default(50)
+  y            Float    @default(50)
+  spec         String   @default("")
+  tool         String   @default("P")
+  isKey        Boolean  @default(false)
+  revSymbol    String   @default("")
+  isChanged    Boolean  @default(false)
+  samplesJson  String   @default("[]")
+  ecNumsJson   String   @default("[]")
+  prevDataJson String?
+}
+
+model FaiReport {
+  id           String @id
+  partId       String
+  revisionId   String
+  partName     String
+  revisionCode String
+  name         String
+  kind         String
+  status       String @default("archived")
+  createdAt    String
+  version      Int    @default(1)
+  snapshot     String
+  measurements String
+
+  @@index([partId, createdAt], map: "idx_FaiReport_part_created")
+  @@index([revisionId, status], map: "idx_FaiReport_revision_status")
+  @@index([status, createdAt], map: "idx_FaiReport_status_created")
+}
+
+model PartHistory {
+  partId         String @id
+  part           Part   @relation(fields: [partId], references: [id], onDelete: Cascade)
+  historyJson    String @default("[]")
+  deletedIdsJson String @default("[]")
+  notes          String @default("")
+  updatedAt      String @default("")
+}
+
+model PpapDocument {
+  id      String @id
+  partId  String
+  version Int
+  body    String
+}
+
+model FaiReportMigration {
+  id     Int    @id
+  backup String
+}
+
+model FaiStandardVersion {
+  id      Int @id
+  version Int
+}
